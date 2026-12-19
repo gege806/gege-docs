@@ -311,6 +311,64 @@ server = { export = 'ge-Scripts.UseTablet' },
 
 ---
 
+
+## bodycam（格格执法记录仪）
+
+资源名须为 **`bodycam`**。
+
+### OX 背包
+
+`ox_inventory/data/items.lua`：
+
+```lua
+server = { export = 'bodycam.bodycam' },
+```
+
+服务端在 `usingItem` 时触发客户端 `bodycam:client:useItem`。
+
+### 客户端 export
+
+| 名称 | 说明 |
+|------|------|
+| `useBodycam` | 切换录制开关；成功返回 `true` |
+
+示例：
+
+```lua
+exports.bodycam:useBodycam()
+```
+
+### 客户端事件
+
+| 事件 | 说明 |
+|------|------|
+| `bodycam:client:useItem` | 等同调用 `useBodycam` |
+| `qb-bodycam:client:UpdateBadge` | 参数 `newBadge`，刷新 HUD 警号与频道 |
+
+### 服务端 export
+
+| 名称 | 说明 |
+|------|------|
+| `bodycam` | OX 物品回调：`event`, `item`, `inventory`, `slot`, `data`；仅处理 `usingItem` |
+
+### 服务端事件
+
+| 事件 | 说明 |
+|------|------|
+| `qb-bodycam:server:SetBadge` | 客户端 `/setbadge` 提交；写入 `metadata.badge` 并同步客户端 |
+| `qb-bodycam:server:LogUsage` | 客户端开关/枪声激活日志（需 `Config.Extras.EnableLogging`） |
+
+### NUI 回调（内部）
+
+| 回调 | 说明 |
+|------|------|
+| `devicePowerPress` | 机身电源键，关闭录制 |
+| `deviceInteractClose` | Alt / ESC 收起鼠标操作模式 |
+| `savePosition` / `saveDevicePosition` | 拖拽保存 HUD / 机身坐标 |
+| `cancelDrag` | 退出拖拽模式 |
+
+---
+
 ## 其他
 
 | 资源 | 接口 |
@@ -318,7 +376,7 @@ server = { export = 'ge-Scripts.UseTablet' },
 | `gege-bindings` | 服务端 `UseTablet` |
 | `safetyzone` | 服务端 `GetZoneConfig`；客户端 `GetCurrentRestrictedZone` |
 | `gege_huaban_converted` / `gege_huaban_native` | `useHuaban` |
-| `bodycam` / `qb-bodycam` | 客户端 `useBodycam` |
+| `qb-bodycam`（旧版） | 见 `plugins/qb-bodycam.html`，接口以旧资源为准 |
 | `txsync` | `SyncPlayerName` / `SyncAllPlayers` / `GetFormattedName` 等 |
 | `gege_rpchat` 完整列表 | 见该资源 fxmanifest 的 server_exports / client_exports |
 
